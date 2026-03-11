@@ -1,0 +1,24 @@
+{
+    "app":{
+        "title":"Task List Manager"
+    },
+    "nav":{
+        "en":"English",
+        "uz":"Uzbek"
+    },
+    "task":{
+        "placeholder":"Enter new task name",
+        "add":"Add Task",
+        "name":"Task Name",
+        "status":"Status",
+        "completed":"Completed",
+        "pending":"Pending",
+        "action":"Action",
+        "complete":"Complete",
+         "undo":"Undo",
+        "delete":"Delete"
+    },
+    "message":{
+        "emptyWarning":"Please enter a task name"
+    }
+}

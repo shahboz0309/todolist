@@ -1,0 +1,24 @@
+{
+    "app":{
+        "title":"Task List Manager"
+    },
+    "nav":{
+        "en":"English",
+        "uz":"Uzbek"
+    },
+    "task":{
+        "placeholder":"Yangi vazifa nomini kiriting",
+        "add":"Vazifa qo'shish",
+        "name":"Vazifa nomi",
+        "status":"Holat",
+        "completed":"yakunlandi",
+        "pending":"Kutilmoqda",
+        "action":"Harakat",
+        "complete":"to`liq",
+         "undo":"bekor qilish",
+        "delete":"o`chirish"
+    },
+    "message":{
+        "emptyWarning":"Iltimos, vazifa nomini kiriting"
+    }
+}
