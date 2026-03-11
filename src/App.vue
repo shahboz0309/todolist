@@ -82,7 +82,6 @@ const toggleTaskStatus = (task) => {
 const deleteTask = (id) => {
   tasks.value = tasks.value.filter(task=> task.id !== id)
 }
-
 </script>
 <style scoped>
 .app-container{
