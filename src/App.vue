@@ -17,7 +17,7 @@
         />
         <el-button type="primary" @click="addTask">{{ t('task.add') }}</el-button>
     </div>
-    <el-table :data="tasks" border stripe style="width:100%;margin-top: 20px">
+    <el-table :data="tasks" border stripe v-loading="loading" style="width:100%;margin-top: 20px">
   <el-table-column prop="name" :label="t('task.name')" min-width="200"/>
   <el-table-column :label="t('task.status')" width="120">
         <template #default="scope">
@@ -52,34 +52,80 @@
 
 
 <script setup>
-import {ref} from 'vue'
+import {ref, onMounted} from 'vue'
 import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import { setSavedLocale } from './i18n'
 
+const API_BASE = '/api'
+
 const { t, locale } = useI18n()
 const newTaskName = ref('')
 
-const tasks = ref([
-  {id: 1, name: 'Install Node.js and Vue 3', isCompleted: true}
-])
+const loading = ref(false)
+
+const tasks = ref([])
+
+const fetchTasks = async () => {
+  loading.value = true
+  try {
+    const res = await fetch(`${API_BASE}/tasks`)
+    const json = await res.json()
+    if (json.success) {
+      tasks.value = json.data
+    } else {
+      ElMessage.error(json.message || 'Failed to fetch tasks')
+    }
+  } catch (error) {
+    ElMessage.error(t('message.fetchError'))
+  } finally {
+    loading.value = false
+  }
+}
+
+
+onMounted(()=>{
+  fetchTasks()
+})
 
 // the method of add task
-const addTask = () => {
+const addTask = async () => {
   if (newTaskName.value.trim() === ''){
     ElMessage.warning(t('message.emptyWarning'))
     return
   }
-  const newTask = {
-    id: Date.now(),
-    name: newTaskName.value.trim(),
-    isCompleted: false
-  }
-  tasks.value.unshift(newTask)
-  newTaskName.value = ''
-  console.log(tasks.value)
-}
+//   const newTask = {
+//     id: Date.now(),
+//     name: newTaskName.value.trim(),
+//     isCompleted: false
+//   }
+//   tasks.value.unshift(newTask)
+//   newTaskName.value = ''
+//   console.log(tasks.value)
+// }
 
+//new method
+  try{
+    const res = await fetch(`${API_BASE}/tasks`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ name: newTaskName.value.trim() })
+    })
+    const json = await res.json()
+    if (json.success) {
+      // add the new task to the top of the list
+      tasks.value.unshift(json.data)
+      newTaskName.value = ''
+      ElMessage.success(json.message || 'Task added successfully')
+    } else {
+      ElMessage.error(json.message || 'Failed to add task')
+    }
+  } catch (error) {
+    ElMessage.error(t('message.addError'))
+  }
+}
 // the method of toggle task status
 const toggleTaskStatus = (task) => {
   task.isCompleted = !task.isCompleted
